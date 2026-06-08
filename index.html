@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenWall - Local-First AI Governance Proxy & Spend Firewall</title>
+  <meta name="description" content="Local-first AI governance runtime proxy and spend firewall for autonomous coding agents (Claude Code, Gemini CLI, Custom workflows). Enforce budget guardrails and prevent token runaway.">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="index.css?v=2">
+</head>
+<body>
+
+  <!-- Background overlay grid -->
+  <div class="hero-wrapper">
+    <div class="grid-backdrop"></div>
+    <div class="glow-overlay"></div>
+
+    <!-- Header / Nav -->
+    <header id="header">
+      <div class="container navbar">
+        <a href="#" class="logo">
+          <div class="logo-icon">T</div>
+          TokenWall
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#simulator">Simulator</a></li>
+            <li><a href="#vscode">VS Code Extension</a></li>
+            <li><a href="#quickstart">Quickstart</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <!-- Star on GitHub button removed -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container hero">
+      <h1>
+        Local-First AI Governance <br>
+        <span class="text-gradient">Proxy & Spend Firewall</span>
+      </h1>
+      <p>
+        Intercept downstream LLM requests locally, estimate transaction costs before execution, enforce strict budget guardrails, and prevent runaway AI agent overspending.
+      </p>
+      
+      <div class="hero-ctas">
+        <a href="https://marketplace.visualstudio.com/items?itemName=tokenwall.tokenwall-vscode" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Install Extension
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a href="#simulator" class="btn-secondary">Try Simulator</a>
+      </div>
+
+      <div class="quick-copy">
+        <div><span>$</span> npm install -g tokenwall</div>
+        <button class="btn-copy" id="btn-hero-copy" title="Copy install command">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+      </div>
+
+      <!-- Visual Showcase Tab Switcher -->
+      <div class="showcase-container reveal-fallback" id="visual-showcase">
+        <div class="showcase-header">
+          <button class="showcase-tab active" data-tab="dashboard">Spend Dashboard</button>
+          <button class="showcase-tab" data-tab="cli">Terminal Control Plane</button>
+          <button class="showcase-tab" data-tab="vscode">VS Code Integration</button>
+        </div>
+        <div class="showcase-content">
+          <!-- Pane 1: Dashboard -->
+          <div class="showcase-pane active" id="pane-dashboard">
+            <img src="assets/hero_showcase_dashboard.png" alt="TokenWall Spend Analytics Dashboard">
+          </div>
+          <!-- Pane 2: CLI -->
+          <div class="showcase-pane" id="pane-cli">
+            <img src="assets/cli_approve_flow.png" alt="TokenWall CLI Interactive Approval">
+          </div>
+          <!-- Pane 3: VS Code -->
+          <div class="showcase-pane" id="pane-vscode">
+            <img src="assets/vscode_companion.png" alt="TokenWall VS Code companion extension modal dialog">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Features Grid -->
+  <section class="container" id="features" style="padding-top: 5rem;">
+    <h2 class="section-title">Enforce Local Limits. Save API Credits.</h2>
+    <div class="features-grid">
+      <!-- Card 1 -->
+      <div class="feature-card reveal-fallback">
+        <div class="feature-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h3>Local-First Interception</h3>
+        <p>100% private. Operates locally on your disk. Your prompts, keys, and source files never touch external clouds or TokenWall servers.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="feature-card reveal-fallback">
+        <div class="feature-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h3>Spend Firewall</h3>
+        <p>Uses SQLite-based transactional reservations to prevent simultaneous multi-step agent requests from bypassing budget quotas.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="feature-card reveal-fallback">
+        <div class="feature-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <h3>Interactive Approvals</h3>
+        <p>Decoupled WebSockets resolve TTY locking conflicts. Approve costly calls from secondary terminal clients or workspace dashboards.</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="feature-card reveal-fallback">
+        <div class="feature-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <h3>Runaway Loop Detector</h3>
+        <p>Detects recursive debugging loops, repeating prompt footprints, and consecutive upstream provider failures before budget drain.</p>
+      </div>
+      <!-- Card 5 -->
+      <div class="feature-card reveal-fallback">
+        <div class="feature-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+        </div>
+        <h3>Context Optimizer</h3>
+        <p>Identifies context bloat (oversized logs, lockfiles, node_modules) and compresses or truncates waste payload to save token billing.</p>
+      </div>
+      <!-- Card 6 -->
+      <div class="feature-card reveal-fallback">
+        <div class="feature-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </div>
+        <h3>Smart Model Routing</h3>
+        <p>Classifies query complexity and suggests switching from premium expensive models (Opus/GPT-4) to cheaper ones (Haiku/Flash).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spend Simulator Playground -->
+  <section class="simulator-section" id="simulator">
+    <div class="container simulator-layout">
+      
+      <div class="simulator-controls">
+        <h2>Interactive <span class="text-gradient">Spend Simulator</span></h2>
+        <p>
+          Configure the sliders to simulate a typical coding agent loop. Witness how TokenWall evaluates downstream request budgets and intervenes when thresholds are breached.
+        </p>
+        
+        <div class="control-panel reveal-fallback">
+          <div class="control-group">
+            <label for="limit-input">Budget Limit per Request: <span id="limit-val">$0.10</span></label>
+            <input type="range" min="0.05" max="0.50" step="0.05" value="0.10" class="range-slider" id="limit-input">
+          </div>
+          
+          <div class="control-group">
+            <label>Agent Scenario</label>
+            <div class="radio-group" id="scenario-selectors">
+              <button class="btn-radio active" data-scenario="simple">Simple Bugfix</button>
+              <button class="btn-radio" data-scenario="bloat">Lockfile Attached</button>
+              <button class="btn-radio" data-scenario="recursive">Runaway Loop</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Intercept Resolution Action</label>
+            <div class="radio-group" id="action-selectors" style="display: none;">
+              <button class="btn-radio active" data-action="approve">Approve</button>
+              <button class="btn-radio" data-action="optimize">Optimize Context</button>
+              <button class="btn-radio" data-action="switch">Switch Model</button>
+            </div>
+            <div id="action-placeholder" style="color: var(--text-muted); font-size: 0.8rem; font-style: italic;">
+              Interactions will display here if TokenWall flags the request.
+            </div>
+          </div>
+          
+          <button class="btn-simulate" id="btn-run-simulation">Execute Agent Request</button>
+        </div>
+      </div>
+
+      <!-- Mock Console Output -->
+      <div class="terminal-window reveal-fallback">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="terminal-title">tokenwall-simulator-session</div>
+        </div>
+        <div class="terminal-body" id="simulator-console">
+          <div class="terminal-line line-input">npx tokenwall exec -- npx @anthropic-ai/claude-code</div>
+          <div class="terminal-line">🤖 Claude Code initialized inside project workspace...</div>
+          <div class="terminal-line">💬 Prompt: Fix spelling errors in the layout template</div>
+          <div class="terminal-line text-muted">Ready to simulate. Adjust configurations on the left and click "Execute Agent Request".</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Runaway Loop Spotlight Section (Hidden for now)
+  <section class="container runaway-section" id="vscode">
+    <div class="runaway-text">
+      <h2>Stop <span class="text-gradient">Runaway Loop Billing</span></h2>
+      <p>
+        When coding agents get stuck trying to solve complex bugs, they frequently issue consecutive requests containing the exact same prompt footprint, or repeatedly fail with API errors.
+      </p>
+      <p>
+        TokenWall's <strong>Runaway Loop Detector</strong> tracks the cryptographic hash of outgoing payloads. If repeating token loops are spotted, it shuts down the firewall and alerts the developer immediately, preventing hundreds of dollars in automated charges.
+      </p>
+      <a href="https://marketplace.visualstudio.com/items?itemName=tokenwall.tokenwall-vscode" target="_blank" rel="noopener noreferrer" class="btn-primary" style="margin-top: 1rem;">Install Extension</a>
+    </div>
+    
+    <div class="runaway-image reveal-fallback">
+      <img src="assets/runaway_loop_blocked.png" alt="Terminal output showing TokenWall blocking a runaway prompt loop">
+    </div>
+  </section>
+  -->
+
+  <!-- Quickstart Panels -->
+  <section class="quickstart" id="quickstart">
+    <div class="container">
+      <h2>Simple Integration</h2>
+      <p>Get up and running locally in under 2 minutes. Fits right inside your current terminal workflow.</p>
+      
+      <div class="quickstart-console reveal-fallback">
+        <div class="quickstart-tabs">
+          <button class="qs-tab active" data-qs="install">1. Install & Build</button>
+          <button class="qs-tab" data-qs="gateway">2. Start Gateway</button>
+          <button class="qs-tab" data-qs="exec">3. Run Your Agent</button>
+        </div>
+        
+        <div class="qs-content">
+          <!-- Pane 1 -->
+          <div class="qs-pane active" id="qs-install">
+            <button class="btn-copy-qs" data-clipboard="npm install && npm run build">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+            <div class="qs-line"><span class="qs-comment"># Install packages and compile TypeScript</span></div>
+            <div class="qs-line"><span class="qs-cmd">npm install</span></div>
+            <div class="qs-line"><span class="qs-cmd">npm run build</span></div>
+          </div>
+          <!-- Pane 2 -->
+          <div class="qs-pane" id="qs-gateway">
+            <button class="btn-copy-qs" data-clipboard="npx tokenwall start">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+            <div class="qs-line"><span class="qs-comment"># Start the proxy daemon server in background (runs on port 1984)</span></div>
+            <div class="qs-line"><span class="qs-cmd">npx tokenwall start</span></div>
+          </div>
+          <!-- Pane 3 -->
+          <div class="qs-pane" id="qs-exec">
+            <button class="btn-copy-qs" data-clipboard="npx tokenwall exec -- npx @anthropic-ai/claude-code">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+            <div class="qs-line"><span class="qs-comment"># Run coding agent inside TokenWall session redirection</span></div>
+            <div class="qs-line"><span class="qs-cmd">npx tokenwall exec -- npx @anthropic-ai/claude-code</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA banner -->
+  <section class="bottom-cta">
+    <div class="container">
+      <h2>Keep Coding, Safely.</h2>
+      <p>Secure your local LLM requests against budget breaches and runaway recursive loops today.</p>
+      <a href="https://marketplace.visualstudio.com/items?itemName=tokenwall.tokenwall-vscode" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.75rem 2rem; font-size: 1rem; border-radius: var(--radius-sm);">
+        Install Extension
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-layout">
+      <div class="footer-brand">
+        <div class="logo-icon" style="width: 18px; height: 18px; border-radius: var(--radius-sm); font-size: 0.8rem;">T</div>
+        TokenWall
+      </div>
+      <div>Local-first governance proxy. Licensed under MIT.</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="https://github.com/shashankiitbhu/tokenWall" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
