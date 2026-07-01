@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   /* Color Palette - Technical Precision Light Theme */
@@ -863,3 +863,118 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ==========================================================================
+   Optimization Benchmarks & Shareable Infographic Card Styles
+   ========================================================================== */
+
+/* Grid and Card Layout */
+.bench-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 4rem;
+}
+
+.bench-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.bench-card:hover {
+  border-color: var(--border-secondary);
+}
+
+.col-4 { grid-column: span 4; }
+.col-7 { grid-column: span 7; }
+.col-5 { grid-column: span 5; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 900px) {
+  .col-4, .col-7, .col-5, .col-12 {
+    grid-column: span 12;
+  }
+}
+
+/* Stat Card specific values */
+.bench-stat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.bench-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.bench-stat-value {
+  font-family: 'Outfit', var(--font-sans);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.bench-stat-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.bench-stat-sub span {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Detailed Evaluation table styling */
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.bench-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-primary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.bench-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-primary);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.bench-table tr:last-child td {
+  border-bottom: none;
+}
+
+.bench-badge {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--bg-secondary);
+  color: var(--accent-color);
+  border: 1px solid var(--border-primary);
+}
+
+
+

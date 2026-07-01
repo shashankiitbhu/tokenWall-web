@@ -332,4 +332,148 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2800);
   }
 
+  // ==========================================
+  // 6. Optimization Benchmarks Chart & Table
+  // ==========================================
+  const benchmarkData = {
+    "summary": {
+      "model": "claude-3-5-sonnet",
+      "inputPricePerM": 3.0,
+      "aggregate": {
+        "beforeTokens": 11849,
+        "afterTokens": 3131,
+        "tokensSaved": 8718,
+        "savingsPercent": 73.6,
+        "costBefore": 0.0355,
+        "costAfter": 0.0094,
+        "costSaved": 0.0261,
+        "avgLatencyMs": 2.65
+      },
+      "projections": {
+        "dailyRuns": 200,
+        "dailyTokensSaved": 1743600,
+        "dailyCostBefore": 7.11,
+        "dailyCostAfter": 1.88,
+        "dailyCostSaved": 5.23,
+        "monthlyCostBefore": 355.47,
+        "monthlyCostAfter": 93.93,
+        "monthlyCostSaved": 261.54
+      }
+    },
+    "benchmarks": [
+      {
+        "id": "conversational_fillers",
+        "name": "Boilerplate Stripping",
+        "beforeTokens": 55,
+        "afterTokens": 42,
+        "savingsPercent": 23.6,
+        "latencyMs": 2.82
+      },
+      {
+        "id": "system_prompt_compression",
+        "name": "System Prompt Compression",
+        "beforeTokens": 470,
+        "afterTokens": 434,
+        "savingsPercent": 7.7,
+        "latencyMs": 3.09
+      },
+      {
+        "id": "tool_routing",
+        "name": "Dynamic Tool Routing",
+        "beforeTokens": 981,
+        "afterTokens": 259,
+        "savingsPercent": 73.6,
+        "latencyMs": 0.21
+      },
+      {
+        "id": "tool_schema_optimization",
+        "name": "Tool Schema Minimization",
+        "beforeTokens": 981,
+        "afterTokens": 975,
+        "savingsPercent": 0.6,
+        "latencyMs": 0.4
+      },
+      {
+        "id": "tool_payload_crushing",
+        "name": "Tool Response Payload Crushing",
+        "beforeTokens": 9362,
+        "afterTokens": 1421,
+        "savingsPercent": 84.8,
+        "latencyMs": 2.2
+      }
+    ]
+  };
+
+  // Render Table
+  const benchTbody = document.getElementById('bench-table-body');
+  if (benchTbody) {
+    benchmarkData.benchmarks.forEach(item => {
+      const tr = document.createElement('tr');
+      const dollarsSavedPerK = (item.beforeTokens - item.afterTokens) * 1000 * 3e-6;
+      
+      tr.innerHTML = `
+        <td><span class="bench-badge">${item.name}</span></td>
+        <td style="font-weight: 500; font-family: var(--font-mono);">${item.beforeTokens.toLocaleString()}</td>
+        <td style="font-weight: 500; color: var(--text-primary); font-family: var(--font-mono);">${item.afterTokens.toLocaleString()}</td>
+        <td style="font-weight: 600; color: var(--accent-color); font-family: var(--font-mono);">-${item.savingsPercent}%</td>
+        <td style="font-family: var(--font-mono);">${item.latencyMs.toFixed(2)}ms</td>
+        <td style="font-weight: 600; color: var(--text-primary); font-family: var(--font-mono);">$${dollarsSavedPerK.toFixed(4)}</td>
+      `;
+      benchTbody.appendChild(tr);
+    });
+  }
+
+  // Render Dashboard Chart
+  const detailsChartCtx = document.getElementById('detailsChart');
+  if (detailsChartCtx) {
+    const labels = benchmarkData.benchmarks.map(b => b.name);
+    const beforeData = benchmarkData.benchmarks.map(b => b.beforeTokens);
+    const afterData = benchmarkData.benchmarks.map(b => b.afterTokens);
+
+    new Chart(detailsChartCtx.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Before (Tokens)',
+            data: beforeData,
+            backgroundColor: '#0b1c30',
+            borderColor: '#0b1c30',
+            borderWidth: 1,
+            borderRadius: 4
+          },
+          {
+            label: 'After (Tokens)',
+            data: afterData,
+            backgroundColor: '#4b41e1',
+            borderColor: '#4b41e1',
+            borderWidth: 1,
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(234, 236, 241, 0.6)' },
+            ticks: { color: '#7e7576', font: { family: 'Inter' } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#7e7576', font: { family: 'Inter' } }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: { color: '#0b1c30', font: { family: 'Inter', weight: '500' } }
+          }
+        }
+      }
+    });
+  }
+
 });
